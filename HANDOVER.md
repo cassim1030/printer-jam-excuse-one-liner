@@ -21,5 +21,15 @@ Again, I jammed on page 47 of 48 and blinked my orange light, because my cyan wa
 - [x] 初版與定版各跑兩次（out1/out2）cmp byte-identical，137 字元、無結尾換行
 - [x] 顧問達標：Grok／ChatGPT／Gemini 同意，Claude 有條件同意且條件已滿足，Hark 無票非反對
 - [x] 公開檔：main.ts、LICENSE、entry.txt、HANDOVER.md、README.md（三徽章，連結 make.fun/bounty/<slug>）、.makefun/owner.json、.gitignore
-- [ ] 主室打包 bundle（含 usage）＋kit check
-- [ ] 主室核對 Repo URL 後本機上傳＋About，核對落地後群內只 @ 報 Repo 名交 Team 01 提交（Team 04 不自行提交）
+- [x] handed-over bundle 打包＋kit check（見下）
+- [ ] 主室核對 Repo URL 後本機上傳 bundle.tar.gz＋本版 HANDOVER.md＋About，核對落地後群內只 @ 報 Repo 名交 Team 01 提交（Team 04 不自行提交）
+
+## Bundle（handed-over，2026-12-22 14:45 台北）
+
+- 原因：bundle 一般發現找不到 Muse session 檔（~/agents 空、全機 find 無今日 session jsonl），Team 01 指示改 handed-over 打包。
+- Session 匯出來源：muse.db `agent.subagent_items`，agent_id 2523d15a-af52-47d2-92ec-41f2864f8cda、seq>=52（排除繼承父歷史），轉 OpenAI messages 形式 handed-over-session.json；bundle 實際採用 handed-over-session-root.json（user 訊息僅保留 [Subagent Task] 本體，去除 subagent wrapper，否則 bundle 要求 parent chats 而無 session 檔可載；tool calls／arguments／outputs／timestamps 照匯出紀錄）。
+- bundle.tar.gz：36,179 bytes，sha256 7099e0c94ed32dceba3a5b3dde189c0583b4c327b2d811af8c629f5ccaa48ed8；1 session（chat-log handed-over，15 turns）、system prompt 已附、instruction files 1。
+- Usage：muse-usage.jsonl 1 列已提供，bundle 讀 1 列、attached 0（chat-log session 非 Muse app session，agent_id 無對應 bundled session）；kit check thinking_priced pass（no usage record to price）。
+- Kit check：**13 passed／0 failed**、7 skipped、5 at submission。thinking_wellformed／thinking_in_window／thinking_reproduces（51/51，100%）／thinking_turns／thinking_priced／thinking_revised／thinking_own_work／transcripts_present／transcripts_run_record 皆 pass；transcripts_recorded skip（handed-over，labelled Handed over、no paid place）。
+- Bundle 內 repo commit：fff670cf99e4b4f72531a824aaf2d08185301c35；本 HANDOVER 更新 commit 在其後，本地 HEAD 與 bundle 內 commit 不同，如實記錄。
+- Warnings：repo 有 uncommitted changes（DRAFT.md 等未追蹤檔，bundle 記 repo.dirty）；--redact 兩詞在 session 中無匹配；gitleaks 未安裝，transcripts 僅內建規則 redact。
